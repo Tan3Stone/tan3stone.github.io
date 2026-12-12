@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="prose about">
+ <div class="eyebrow">关于我</div>
+ <h1>你好，我是 Tan3Stone。</h1>
+ <div class="text">
+  <p>我是一名 EDA 客户端开发工程师，用 C++ 和 Qt 开发 PCB 编辑器。PCB 就是印制电路板。我写的软件，帮助工程师把电路设计画成可以交给工厂生产的板图。</p>
+  <h2>一个焊盘，两类问题</h2>
+  <p>做设计导入时，我会盯着一个焊盘看很久。它到了正确的层吗？旋转方向对吗？导出的阻焊开口和编辑器里看到的是否一致？</p>
+  <p>后来我为芯片测试板设计团队做插件，同一个焊盘又带来了另一个问题。走线已经到了焊盘上，末端还差一点才到中心。这样的调整重复很多次，有没有办法交给工具做？</p>
+  <p>这也是我写博客的起点。把一个具体问题拆到足够小，画出来，再试着解释清楚。</p>
+  <h2>我在做的工作</h2>
+  <ul><li>开发 PCB 编辑器，处理铜皮、挖空、负片与几何变换。</li>
+  <li>参与外部设计导入、交互布线和制造数据输出。</li>
+  <li>开发模块复用、布线辅助、出表和设计检查工具。</li></ul>
+  <p>我也关注 AI 在电子设计自动化中的应用，尤其是怎样帮助设计人员筛选需要优先复核的问题。</p>
+  <h2>交流</h2><p>如果你也在做 EDA、几何算法或 C++ 桌面工具，欢迎到我的 GitHub 主页看看。</p>
+ </div>
+ <div class="buttons"><a class="btn primary" href="{{ profile }}" target="_blank" rel="noopener">{{ icon('github',18) }}GitHub 主页 {{ icon('up',15) }}</a><a href="/projects/" class="btn">查看项目 {{ icon('arrow',16) }}</a></div>
+</article>
+{% endblock %}

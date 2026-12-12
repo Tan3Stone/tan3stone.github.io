@@ -1,0 +1,33 @@
+{% if post.cover=='pad' %}
+<figure class="demo" data-demo="pad">
+ <svg viewBox="0 0 520 224" role="img" aria-label="示意图，走线末端与焊盘中心之间的偏移随下方滑块变化">
+ <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.3" fill="currentColor" opacity=".22"/></pattern></defs>
+ <rect width="520" height="224" fill="url(#dots)"/>
+ <rect x="283" y="33" width="162" height="162" rx="24" stroke="#5689da" stroke-width="2" fill="#669bff" fill-opacity=".23"/>
+ <path d="M364 12v200M257 114h212" stroke="currentColor" stroke-dasharray="6 5" opacity=".65"/>
+ <path id="trace" d="M56 174H179L214 139H320" stroke="#2c69f3" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <circle cx="364" cy="114" r="10" stroke="#235cdd" fill="white" stroke-width="4"/>
+ <circle id="endpoint" cx="320" cy="139" r="10" stroke="#fff" stroke-width="3" fill="#eb7623"/>
+ </svg>
+ <div class="demo-tools"><label for="pos">端点位置</label><input type="range" min="0" max="100" value="0" id="pos"><button data-align>对齐中心</button></div>
+ <figcaption id="caption" aria-live="polite">拖动滑块，观察橙色端点与焊盘中心的距离。</figcaption>
+</figure>
+{% elif post.cover=='copper' %}
+<figure class="demo" data-demo="copper">
+ <svg viewBox="0 0 500 240" role="img" aria-label="五边形按纵轴镜像后的顶点顺序">
+ <path d="M250 14V225" stroke="currentColor" stroke-dasharray="5 5" opacity=".6"/>
+ <g id="poly"><path d="M46 197V63L93 34H211V197Z" stroke="#316ef3" fill="#5180e6" fill-opacity=".22" stroke-width="3"/>
+ <path d="M34 130l12-17 12 17zM125 23l17 11-17 11z" fill="#f0802b"/>
+ <g fill="currentColor" font-size="17" font-family="monospace" text-anchor="middle"><text x="46" y="221">A</text><text x="29" y="63">B</text><text x="88" y="23">C</text><text x="229" y="36">D</text><text x="211" y="221">E</text></g></g>
+ </svg>
+ <div class="demo-tools"><button data-mirror aria-pressed="false">左右镜像</button><span id="orientation" aria-live="polite">当前顺序为顺时针</span></div>
+ <figcaption>顶点仍按 A、B、C、D、E 的顺序连接。橙色箭头标出遍历方向。</figcaption>
+</figure>
+{% elif post.cover=='state' %}
+<figure class="demo" data-demo="state">
+ <div class="demo-tools state-switch"><button data-editor="A" aria-pressed="true">板 A</button><button data-editor="B" aria-pressed="false">板 B</button></div>
+ <div class="state-readout" aria-live="polite"><strong id="boardName">板 A</strong><span id="layer">当前层为顶层</span><span id="wire">布线工具已退出</span></div>
+ <div class="demo-tools"><button data-wire>开始布线</button><button data-layer>切换图层</button></div>
+ <figcaption>开始布线后切换到另一块板，再切回来。留意图层和临时走线各自的变化。</figcaption>
+</figure>
+{% endif %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head"><h1>项目经历</h1><p>从编辑器里的几何运算，到设计人员画板时反复使用的工具。</p></div>
+<div class="project-list">
+{% for id, cover, title, category, intro, detail, slug, label in [
+('tools','pad','芯片测试板设计工具','PCB · 设计自动化','我为芯片测试板设计团队开发了一组插件和辅助工具。画板时，工程师可以复用已有模块、推线，也可以把走线端点接到焊盘或过孔的中心。','绘制完成后，工具还支持一键出表和设计检查。这套工具已由设计同事试用。','pcb-design-tools','看走线端点对齐示例'),
+('geometry','copper','PCB 几何与设计导入','C++ · 几何算法','我负责铜皮几何和负片相关处理，包括圆弧折线化、轮廓方向判断、布尔运算与挖空。镜像和翻转之后，形状、层级和网络属性都要一起核对。','我也参与了 Allegro 和 AD 设计导入，排查过焊盘方向、阻焊、钻孔和层映射问题，并参与 Gerber、DXF 和 ODB++ 等制造数据输出。','mirrored-polygons','读一篇关于镜像的笔记'),
+('editor','state','编辑器切换与对象生命周期','C++ · Qt Widgets','我参与 PCB 和原理图编辑器的数据模型与界面开发，处理工具切换后的状态恢复、对象销毁后的失效引用，以及撤销和重做时的边界情况。','在交互布线中，我参与了会话规则读取、网络高亮及工具状态管理。这里最有意思的细节，是分清一次操作结束后，哪些状态还应该保留。','editor-state','看看状态切换的例子')
+] %}
+<article id="{{ id }}" class="project">
+ <img src="/assets/{{ cover }}.svg" width="580" height="280" alt="">
+ <div><div class="eyebrow">{{ category }}</div><h2>{{ title }}</h2><p>{{ intro }}</p><p>{{ detail }}</p>
+ <a class="more" href="/posts/{{ slug }}/">{{ label }} {{ icon('arrow',17) }}</a></div>
+</article>
+{% endfor %}
+</div>
+<div class="tail"><a class="more" href="/about/">关于我 {{ icon('arrow',16) }}</a><a class="more" href="{{ profile }}" target="_blank" rel="noopener">GitHub 主页 {{ icon('up',16) }}</a></div>
+{% endblock %}

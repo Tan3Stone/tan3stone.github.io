@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="prose post">
+ <a class="return" href="/blog/">{{ icon('back',17) }}全部文章</a>
+ <header><div class="meta"><span>{{ post.category }}</span><time datetime="{{ post.date }}">{{ post.date.strftime('%Y 年 %m 月 %d 日') }}</time>{{ author }}</div>
+ <h1>{{ post.title }}</h1></header>
+ <div class="text">
+ {{ post.body[0]|safe }}
+ {% if post.body|length == 2 %}
+ {% include "demo.html" %}
+ {{ post.body[1]|safe }}
+ {% endif %}
+ </div>
+ <div class="post-foot">
+  <a href="/about/">{{ author }} {{ icon('up',15) }}</a>
+  <button data-copy>{{ icon('link',17) }}<span>复制链接</span></button>
+ </div>
+ {% if others %}<aside class="also"><h2>继续阅读</h2>{% for entry in others %}<a href="{{ entry.url }}">{{ entry.title }} {{ icon('arrow',17) }}</a>{% endfor %}</aside>{% endif %}
+</article>
+{% endblock %}

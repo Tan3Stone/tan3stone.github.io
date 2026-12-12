@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head"><h1>全部文章</h1><p>关于 PCB 编辑器、设计工具和桌面开发的工程笔记。</p></div>
+<div class="filters" aria-label="按分类筛选">
+ <button aria-pressed="true" data-filter="">全部</button>
+ {% for cat in categories %}<button aria-pressed="false" data-filter="{{ cat }}">{{ cat }}</button>{% endfor %}
+ <button data-search aria-label="搜索所有文章">{{ icon('search',17) }} 搜索</button>
+</div>
+<div class="grid archive">{% for p in posts %}{{ card(p) }}{% endfor %}</div>
+{% endblock %}

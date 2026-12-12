@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+ <div class="intro">
+  <div class="eyebrow">EDA 客户端开发工程师</div>
+  <h1>你好，我是 <strong>Tan3Stone</strong></h1>
+  <p>我用 C++ 和 Qt 开发 PCB 编辑器。这里记录几何算法、交互布线和设计自动化中的实践与思考。</p>
+  <div class="buttons">
+   <a class="btn primary" href="/blog/">{{ icon('book',18) }}阅读文章</a>
+   <a class="btn" href="/projects/">查看项目{{ icon('arrow',17) }}</a>
+  </div>
+ </div>
+ <figure class="board" aria-label="PCB 插画与图层分解演示">
+ {% include "board.html" %}
+ <button type="button" class="explode" aria-pressed="false">{{ icon('layers',16) }}<span>分解图层</span></button>
+ </figure>
+</section>
+<section aria-labelledby="latest" class="latest">
+ <div class="section-head"><h2 id="latest">最新文章</h2><a class="more" href="/blog/">全部文章 {{ icon('arrow',17) }}</a></div>
+ <div class="grid">{% for p in posts[:3] %}{{ card(p) }}{% endfor %}</div>
+</section>
+{% endblock %}
