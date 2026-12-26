@@ -29,7 +29,7 @@ cover: board
 
 内置封面可选 `board`、`pad`、`copper` 或 `state`。分类会根据文章头部的 `category` 自动生成。同一天的文章可以用 `order` 排序，数字越大越靠前。日期只用于显示和排序，提交的文章会直接发布。
 
-正文图片可以放在 `assets/`，用 `![图片说明](/assets/filename.png)` 引用。首页、项目和个人介绍分别在 `templates/index.html`、`templates/projects.html` 与 `templates/about.html`。
+正文图片可以放在 `assets/`，用 `![图片说明](/assets/filename.png)` 引用。首页、项目和个人介绍分别在 `templates/index.html`、`templates/projects.html` 与 `templates/about.html`，项目内容（首页“在做的事”也会用到）在 `build.py` 的 `PROJECTS` 中维护。
 
 ## 本地预览
 

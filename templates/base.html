@@ -1,4 +1,4 @@
-{% from "macros.html" import icon, card %}
+{% from "macros.html" import icon, entry %}
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -8,6 +8,8 @@
 <meta name="description" content="{{ description }}">
 <meta name="author" content="{{ author }}">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1311" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{{ site }}{{ path }}">
 <meta property="og:title" content="{{ title }} · {{ author }}">
 <meta property="og:description" content="{{ description }}">
@@ -17,7 +19,7 @@
 <meta property="og:image" content="{{ site }}/assets/share.png">
 <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
 <link rel="alternate" type="application/rss+xml" title="Tan3Stone 的文章" href="/feed.xml">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script defer src="/assets/site.js"></script>
 </head>
@@ -25,30 +27,41 @@
 <a class="skip" href="#content">跳到正文</a>
 <header class="site-head">
  <div class="container top">
-  <a href="/" class="brand"><img src="/assets/mark.svg" width="35" height="35" alt="">{{ author }}</a>
+  <a href="/" class="brand"><img src="/assets/mark.svg" width="34" height="34" alt="">{{ author }}<small>EDA notes</small></a>
   <nav id="nav" aria-label="站点">
   {% for k, url, label in [('home','/','首页'),('blog','/blog/','文章'),('projects','/projects/','项目'),('about','/about/','关于我')] %}
-    <a href="{{ url }}"{% if k==section %} aria-current="page"{% endif %}>{{ label }}</a>
+    <a href="{{ url }}"{% if k==section %} aria-current="page"{% endif %}><i>0{{ loop.index }}</i>{{ label }}</a>
   {% endfor %}
   </nav>
   <div class="actions">
-   <button class="symbol" data-search title="搜索文章（/）" aria-label="搜索文章">{{ icon('search',21) }}</button>
-   <button class="symbol" data-theme-button title="切换配色" aria-label="切换配色">{{ icon('moon') }}{{ icon('sun') }}</button>
-   <a href="{{ profile }}" aria-label="Tan3Stone 的 GitHub 主页" title="GitHub" class="symbol" target="_blank" rel="noopener">{{ icon('github',21) }}</a>
-   <button class="symbol" data-menu aria-controls="nav" aria-expanded="false" aria-label="打开导航">{{ icon('menu',22) }}{{ icon('x',22) }}</button>
+   <button class="search-pill" data-search title="搜索文章（/）" aria-label="搜索文章">{{ icon('search',17) }}<span>搜索</span><kbd>/</kbd></button>
+   <button class="symbol" data-theme-button title="切换配色" aria-label="切换配色">{{ icon('moon',19) }}{{ icon('sun',19) }}</button>
+   <a href="{{ profile }}" aria-label="Tan3Stone 的 GitHub 主页" title="GitHub" class="symbol" target="_blank" rel="noopener">{{ icon('github',19) }}</a>
+   <button class="symbol" data-menu aria-controls="nav" aria-expanded="false" aria-label="打开导航">{{ icon('menu',21) }}{{ icon('x',21) }}</button>
   </div>
  </div>
 </header>
 <main class="container" id="content">
 {% block main %}{% endblock %}
 </main>
-<footer class="site-foot"><div class="container foot">
- <span>© 2026 {{ author }}</span>
- <a href="{{ profile }}" target="_blank" rel="noopener">{{ icon('github',17) }} GitHub</a>
- <a href="/feed.xml">{{ icon('rss',16) }} RSS</a>
-</div></footer>
+<footer class="site-foot">
+ <div class="container foot">
+  <div>
+   <a href="/" class="brand"><img src="/assets/mark.svg" width="30" height="30" alt="">{{ author }}</a>
+   <p>EDA 客户端开发工程师。记录 PCB 编辑器、几何算法与 C++ / Qt 桌面开发中的实践。</p>
+  </div>
+  <div><h4>站点</h4><ul>
+   <li><a href="/blog/">全部文章</a></li><li><a href="/projects/">项目经历</a></li><li><a href="/about/">关于我</a></li>
+  </ul></div>
+  <div><h4>订阅与联系</h4><ul>
+   <li><a href="{{ profile }}" target="_blank" rel="noopener">{{ icon('github',16) }} GitHub</a></li>
+   <li><a href="/feed.xml">{{ icon('rss',16) }} RSS 订阅</a></li>
+  </ul></div>
+ </div>
+ <div class="container legal"><span>© 2026 {{ author }}</span><span>Built with Python · Hosted on GitHub Pages</span></div>
+</footer>
 <dialog aria-label="站内搜索" id="search">
- <form method="dialog">{{ icon('search',22) }}<input id="query" autofocus type="search" placeholder="搜索标题、内容或分类" aria-label="搜索文章内容" autocomplete="off"><button class="symbol" aria-label="关闭搜索">{{ icon('x',22) }}</button></form>
+ <form method="dialog">{{ icon('search',20) }}<input id="query" autofocus type="search" placeholder="搜索标题、内容或分类" aria-label="搜索文章内容" autocomplete="off"><button aria-label="关闭搜索"><kbd>Esc</kbd></button></form>
  <div id="results" aria-live="polite"></div>
 </dialog>
 </body>

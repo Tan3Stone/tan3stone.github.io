@@ -12,6 +12,16 @@ theme.onclick = () => {
   setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
 };
+const head = $('.site-head'), bar = $('.progress');
+function onScroll() {
+  head.classList.toggle('scrolled', scrollY > 8);
+  if (bar) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+  }
+}
+addEventListener('scroll', onScroll, {passive: true});
+onScroll();
 const menu = $('[data-menu]');
 function toggleMenu(show) {
   menu.setAttribute('aria-expanded',String(show));
@@ -33,7 +43,7 @@ if ($('.explode')) {
 $$('[data-filter]').forEach(button => button.onclick = () => {
   const cat = button.dataset.filter;
   $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed',String(b===button)));
-  $$('.archive .card').forEach(c => { c.hidden = !!cat && cat !== c.dataset.topic; });
+  $$('.archive .entry').forEach(c => { c.hidden = !!cat && cat !== c.dataset.topic; });
 });
 const dialog = $('#search'), query = $('#query'), results = $('#results');
 let posts;

@@ -1,22 +1,42 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="hero">
- <div class="intro">
-  <div class="eyebrow">EDA 客户端开发工程师</div>
-  <h1>你好，我是 <strong>Tan3Stone</strong></h1>
-  <p>我用 C++ 和 Qt 开发 PCB 编辑器。这里记录几何算法、交互布线和设计自动化中的实践与思考。</p>
+ <div class="intro rise">
+  <div class="kicker">EDA 客户端开发工程师</div>
+  <h1>你好，我是<br><em>Tan3Stone</em></h1>
+  <p class="lede">我用 C++ 和 Qt 开发 PCB 编辑器。这里记录几何算法、交互布线和设计自动化中的实践与思考。</p>
   <div class="buttons">
    <a class="btn primary" href="/blog/">{{ icon('book',18) }}阅读文章</a>
    <a class="btn" href="/projects/">查看项目{{ icon('arrow',17) }}</a>
   </div>
+  <dl class="spec">
+   <div><dt>方向</dt><dd>PCB 编辑器</dd></div>
+   <div><dt>技术栈</dt><dd>C++ · Qt</dd></div>
+   <div><dt>关注</dt><dd>几何 · 布线 · 自动化</dd></div>
+  </dl>
  </div>
- <figure class="board" aria-label="PCB 插画与图层分解演示">
- {% include "board.html" %}
- <button type="button" class="explode" aria-pressed="false">{{ icon('layers',16) }}<span>分解图层</span></button>
+ <figure class="plate board rise rise-2" aria-label="PCB 插画与图层分解演示">
+  <div class="plate-label" aria-hidden="true"><span>FIG.01 / PCB</span><span>多层板 · 等轴视图</span></div>
+  {% include "board.html" %}
+  <button type="button" class="explode" aria-pressed="false">{{ icon('layers',15) }}<span>分解图层</span></button>
  </figure>
 </section>
-<section aria-labelledby="latest" class="latest">
- <div class="section-head"><h2 id="latest">最新文章</h2><a class="more" href="/blog/">全部文章 {{ icon('arrow',17) }}</a></div>
- <div class="grid">{% for p in posts[:3] %}{{ card(p) }}{% endfor %}</div>
+<section aria-labelledby="latest" class="section">
+ <div class="section-head"><h2 id="latest">最新文章 <small>{{ '%02d' % posts|length }}</small></h2><a class="more" href="/blog/">全部文章 {{ icon('arrow',16) }}</a></div>
+ <div class="entries">{% for p in posts[:3] %}{{ entry(p) }}{% endfor %}</div>
+</section>
+<section aria-labelledby="work" class="section">
+ <div class="section-head"><h2 id="work">在做的事</h2><a class="more" href="/projects/">项目经历 {{ icon('arrow',16) }}</a></div>
+ <div class="work">
+ {% for pr in projects %}
+  <a href="/projects/#{{ pr.id }}">
+   <span class="num">P/0{{ loop.index }}</span>
+   <small>{{ pr.category }}</small>
+   <h3>{{ pr.title }}</h3>
+   <p>{{ pr.intro }}</p>
+   <span class="more">了解更多 {{ icon('arrow',15) }}</span>
+  </a>
+ {% endfor %}
+ </div>
 </section>
 {% endblock %}

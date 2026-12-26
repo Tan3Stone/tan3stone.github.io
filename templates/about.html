@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
-<article class="prose about">
- <div class="eyebrow">关于我</div>
- <h1>你好，我是 Tan3Stone。</h1>
+<div class="page-head"><div><div class="kicker">About</div><h1>你好，我是 Tan3Stone。</h1></div></div>
+<div class="about-grid">
  <div class="text">
   <p>我是一名 EDA 客户端开发工程师，用 C++ 和 Qt 开发 PCB 编辑器。PCB 就是印制电路板。我写的软件，帮助工程师把电路设计画成可以交给工厂生产的板图。</p>
   <h2>一个焊盘，两类问题</h2>
@@ -16,6 +15,19 @@
   <p>我也关注 AI 在电子设计自动化中的应用，尤其是怎样帮助设计人员筛选需要优先复核的问题。</p>
   <h2>交流</h2><p>如果你也在做 EDA、几何算法或 C++ 桌面工具，欢迎到我的 GitHub 主页看看。</p>
  </div>
- <div class="buttons"><a class="btn primary" href="{{ profile }}" target="_blank" rel="noopener">{{ icon('github',18) }}GitHub 主页 {{ icon('up',15) }}</a><a href="/projects/" class="btn">查看项目 {{ icon('arrow',16) }}</a></div>
-</article>
+ <aside class="card-side">
+  <img src="/assets/mark.svg" width="56" height="56" alt="">
+  <b>{{ author }}</b><span>EDA 客户端开发工程师</span>
+  <dl>
+   <div><dt>方向</dt><dd>PCB 编辑器</dd></div>
+   <div><dt>语言</dt><dd>C++</dd></div>
+   <div><dt>框架</dt><dd>Qt Widgets</dd></div>
+   <div><dt>关注</dt><dd>EDA × AI</dd></div>
+  </dl>
+  <div class="buttons" style="margin-top:0;flex-direction:column">
+   <a class="btn primary" href="{{ profile }}" target="_blank" rel="noopener">{{ icon('github',17) }}GitHub 主页</a>
+   <a href="/projects/" class="btn">查看项目 {{ icon('arrow',16) }}</a>
+  </div>
+ </aside>
+</div>
 {% endblock %}

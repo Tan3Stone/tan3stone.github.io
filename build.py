@@ -22,6 +22,24 @@ env = Environment(loader=FileSystemLoader(ROOT / 'templates'),
                   trim_blocks=True, lstrip_blocks=True)
 md = mistune.create_markdown(escape=True, plugins=['table', 'strikethrough', 'task_lists'])
 env.globals.update(site=URL, author=NAME, profile='https://github.com/Tan3Stone')
+PROJECTS = [
+    dict(id='tools', cover='pad', title='芯片测试板设计工具', category='PCB · 设计自动化',
+         intro='我为芯片测试板设计团队开发了一组插件和辅助工具。画板时，工程师可以复用已有模块、推线，也可以把走线端点接到焊盘或过孔的中心。',
+         detail='绘制完成后，工具还支持一键出表和设计检查。这套工具已由设计同事试用。',
+         slug='pcb-design-tools', label='看走线端点对齐示例',
+         tags=['模块复用', '推线', '出表', '设计检查']),
+    dict(id='geometry', cover='copper', title='PCB 几何与设计导入', category='C++ · 几何算法',
+         intro='我负责铜皮几何和负片相关处理，包括圆弧折线化、轮廓方向判断、布尔运算与挖空。镜像和翻转之后，形状、层级和网络属性都要一起核对。',
+         detail='我也参与了 Allegro 和 AD 设计导入，排查过焊盘方向、阻焊、钻孔和层映射问题，并参与 Gerber、DXF 和 ODB++ 等制造数据输出。',
+         slug='mirrored-polygons', label='读一篇关于镜像的笔记',
+         tags=['布尔运算', '设计导入', 'Gerber', 'ODB++']),
+    dict(id='editor', cover='state', title='编辑器切换与对象生命周期', category='C++ · Qt Widgets',
+         intro='我参与 PCB 和原理图编辑器的数据模型与界面开发，处理工具切换后的状态恢复、对象销毁后的失效引用，以及撤销和重做时的边界情况。',
+         detail='在交互布线中，我参与了会话规则读取、网络高亮及工具状态管理。这里最有意思的细节，是分清一次操作结束后，哪些状态还应该保留。',
+         slug='editor-state', label='看看状态切换的例子',
+         tags=['数据模型', '撤销重做', '交互布线']),
+]
+env.globals.update(projects=PROJECTS)
 
 
 def load_post(path):
@@ -43,6 +61,7 @@ def load_post(path):
                 category=str(meta.get('category', '随笔')), cover=illustration,
                 description=str(meta['summary']), rank=int(meta.get('order', 0)),
                 body=[md(s) for s in sections],
+                minutes=max(1, round(len(re.sub(r'\s', '', content)) / 420)),
                 plain=' '.join(content.replace('<!-- demo -->', '').split()))
 
 

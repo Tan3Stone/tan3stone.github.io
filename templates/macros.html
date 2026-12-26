@@ -18,14 +18,15 @@
 </svg>
 {%- endmacro %}
 
-{% macro card(p) %}
-<article class="card" data-topic="{{ p.category }}">
+{% macro entry(p) %}
+<article class="entry" data-topic="{{ p.category }}">
  <a href="{{ p.url }}">
-  <div class="cover"><img width="580" height="280" src="/assets/{{ p.cover }}.svg" alt=""></div>
-  <div class="card-text">
-   <div class="meta"><span>{{ p.category }}</span><time datetime="{{ p.date }}">{{ p.date.strftime('%Y.%m.%d') }}</time></div>
-   <h3>{{ p.title }}{{ icon('up',17) }}</h3><p>{{ p.description }}</p>
+  <div class="entry-meta"><time datetime="{{ p.date }}">{{ p.date.strftime('%Y.%m.%d') }}</time><span class="tag">{{ p.category }}</span></div>
+  <div>
+   <h3>{{ p.title }}</h3><p>{{ p.description }}</p>
+   <span class="read">阅读全文 · {{ p.minutes }} 分钟 {{ icon('arrow',15) }}</span>
   </div>
+  <div class="entry-thumb"><img width="580" height="280" src="/assets/{{ p.cover }}.svg" alt="" loading="lazy"></div>
  </a>
 </article>
 {% endmacro %}
