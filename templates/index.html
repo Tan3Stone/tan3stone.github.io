@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="hero">
- <div class="intro rise">
+ <div class="intro">
   <div class="kicker">EDA 客户端开发工程师</div>
   <h1>你好，我是<br><em>Tan3Stone</em></h1>
   <p class="lede">我用 C++ 和 Qt 开发 PCB 编辑器。这里记录几何算法、交互布线和设计自动化中的实践与思考。</p>
@@ -15,7 +15,7 @@
    <div><dt>关注</dt><dd>几何 · 布线 · 自动化</dd></div>
   </dl>
  </div>
- <figure class="plate board rise rise-2" aria-label="PCB 插画与图层分解演示">
+ <figure class="plate board" aria-label="PCB 插画与图层分解演示">
   <div class="plate-label" aria-hidden="true"><span>FIG.01 / PCB</span><span>多层板 · 等轴视图</span></div>
   {% include "board.html" %}
   <button type="button" class="explode" aria-pressed="false">{{ icon('layers',15) }}<span>分解图层</span></button>
@@ -30,7 +30,7 @@
  <div class="work">
  {% for pr in projects %}
   <a href="/projects/#{{ pr.id }}">
-   <span class="num">P/0{{ loop.index }}</span>
+   <span class="num" aria-hidden="true">P/0{{ loop.index }}</span>
    <small>{{ pr.category }}</small>
    <h3>{{ pr.title }}</h3>
    <p>{{ pr.intro }}</p>

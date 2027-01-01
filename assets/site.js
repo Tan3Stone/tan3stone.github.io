@@ -13,15 +13,20 @@ theme.onclick = () => {
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
 };
 const head = $('.site-head'), bar = $('.progress');
-function onScroll() {
-  head.classList.toggle('scrolled', scrollY > 8);
-  if (bar) {
-    const max = document.documentElement.scrollHeight - innerHeight;
+// Header border: observe a sentinel instead of listening to every scroll event.
+const sentinel = document.createElement('div');
+sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';
+document.body.prepend(sentinel);
+new IntersectionObserver(([e]) => head.classList.toggle('scrolled', !e.isIntersecting)).observe(sentinel);
+// Reading progress: CSS scroll-driven animation when supported, passive scroll fallback otherwise.
+if (bar && !(window.CSS && CSS.supports('animation-timeline: scroll()'))) {
+  const paint = () => {
+    const max = root.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
-  }
+  };
+  addEventListener('scroll', paint, {passive: true});
+  paint();
 }
-addEventListener('scroll', onScroll, {passive: true});
-onScroll();
 const menu = $('[data-menu]');
 function toggleMenu(show) {
   menu.setAttribute('aria-expanded',String(show));
@@ -105,50 +110,84 @@ const copy = $('[data-copy]');
 if (copy) copy.onclick = async () => {
   try {
     await navigator.clipboard.writeText(location.origin + location.pathname);
-    copy.querySelector('span').textContent = '已复制';
-    setTimeout(()=>copy.querySelector('span').textContent='复制链接',1800);
+    const span = copy.querySelector('span');
+    span.textContent = '已复制';
+    setTimeout(() => span.textContent = '复制链接', 1800);
   } catch { window.prompt('复制文章链接', location.href); }
 };
 
+// Set text only when it changes, so live regions don't re-announce identical content.
+const say = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+// Demo: snap a trace endpoint to the pad centre. Slider and draggable handle share one state.
 if ($('#pos')) {
-  const slider = $('#pos');
+  const slider = $('#pos'), svg = slider.closest('figure').querySelector('svg');
+  const handle = $('#handle'), alignBtn = $('[data-align]');
   function align() {
-    const part = +slider.value/100, x = 320+44*part, y = 139-25*part;
-    $('#trace').setAttribute('d','M56 174H179L'+(179+174-y)+' '+y+'H'+x);
-    $('#endpoint').setAttribute('cx',x);
-    $('#endpoint').setAttribute('cy',y);
-    $('[data-align]').textContent = part===1 ? '重新演示' : '对齐中心';
-    $('#caption').textContent = part===1 ? '端点现在和焊盘中心重合。' : '拖动滑块，观察橙色端点与焊盘中心的距离。';
+    const part = +slider.value / 100, x = 320 + 44 * part, y = 139 - 25 * part;
+    $('#trace').setAttribute('d', 'M56 174H179L' + (179 + 174 - y) + ' ' + y + 'H' + x);
+    for (const el of [$('#endpoint'), handle]) { el.setAttribute('cx', x); el.setAttribute('cy', y); }
+    $('#endLabel').setAttribute('x', x);
+    $('#endLabel').setAttribute('y', y + 33);
+    const done = part === 1;
+    slider.setAttribute('aria-valuetext', done ? '已对齐焊盘中心' : '偏离焊盘中心 ' + Math.round((1 - part) * 100) + '%');
+    say(alignBtn, done ? '重新演示' : '对齐中心');
+    say($('#caption'), done ? '端点现在和焊盘中心重合。' : '拖动滑块或橙色端点，观察它与焊盘中心的距离。');
   }
-  slider.oninput=align;
-  $('[data-align]').onclick=()=>{slider.value=slider.value==='100'?0:100;align();};
+  function drag(e) {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    const t = ((p.x - 320) * 44 + (139 - p.y) * 25) / (44 * 44 + 25 * 25);
+    slider.value = Math.round(Math.max(0, Math.min(1, t)) * 100);
+    align();
+  }
+  handle.addEventListener('pointerdown', e => {
+    handle.setPointerCapture(e.pointerId);
+    svg.classList.add('dragging');
+    drag(e);
+  });
+  handle.addEventListener('pointermove', e => { if (handle.hasPointerCapture(e.pointerId)) drag(e); });
+  const stop = () => svg.classList.remove('dragging');
+  handle.addEventListener('pointerup', stop);
+  handle.addEventListener('pointercancel', stop);
+  slider.oninput = align;
+  alignBtn.onclick = () => { slider.value = slider.value === '100' ? 0 : 100; align(); };
   align();
 }
+
+// Demo: mirror a polygon and keep the vertex order.
 if ($('#poly')) {
   const btn = $('[data-mirror]');
   btn.onclick = () => {
     const mirrored = btn.getAttribute('aria-pressed') !== 'true';
-    btn.setAttribute('aria-pressed',String(mirrored));
-    $('#poly').setAttribute('transform',mirrored?'translate(500 0) scale(-1 1)':'');
-    $$('#poly text').forEach(t=>t.setAttribute('transform',mirrored?'translate('+2*Number(t.getAttribute('x'))+' 0) scale(-1 1)':''));
-    $('#orientation').textContent = mirrored?'当前顺序为逆时针':'当前顺序为顺时针';
-    btn.textContent=mirrored?'恢复原图':'左右镜像';
+    btn.setAttribute('aria-pressed', String(mirrored));
+    $('#poly').setAttribute('transform', mirrored ? 'translate(500 0) scale(-1 1)' : '');
+    $$('#poly text').forEach(t => t.setAttribute('transform', mirrored ? 'translate(' + 2 * Number(t.getAttribute('x')) + ' 0) scale(-1 1)' : ''));
+    say($('#orientation'), mirrored ? '当前顺序为逆时针' : '当前顺序为顺时针');
   };
 }
+
+// Demo: which state follows a board when switching editors.
 if ($('#boardName')) {
-  const layers = {A:true, B:true};
+  const layers = {A: 'top', B: 'top'};
   let current = 'A', wire = false;
   function draw() {
-    $$('[data-editor]').forEach(btn => btn.setAttribute('aria-pressed',String(current===btn.dataset.editor)));
-    $('#boardName').textContent='板 '+current;
-    $('#layer').textContent='当前层为'+(layers[current]?'顶层':'底层');
-    $('#wire').textContent=wire?'正在预览临时走线':'布线工具已退出';
-    $('[data-wire]').textContent=wire?'取消布线':'开始布线';
+    for (const id of ['A', 'B']) {
+      const g = $('#board' + id);
+      g.classList.toggle('active', id === current);
+      g.classList.toggle('wiring', id === current && wire);
+      g.dataset.side = layers[id];
+      g.querySelector('.st-chip-text').textContent = layers[id] === 'top' ? '顶层' : '底层';
+    }
+    $$('[data-editor]').forEach(btn => btn.setAttribute('aria-pressed', String(current === btn.dataset.editor)));
+    $('[data-wire]').setAttribute('aria-pressed', String(wire));
+    say($('#boardName'), '板 ' + current);
+    say($('#layer'), layers[current] === 'top' ? '顶层' : '底层');
+    say($('#wire'), wire ? '正在预览走线' : '已退出');
   }
-  $$('[data-editor]').forEach(btn=>btn.onclick=()=>{
-    if (current !== btn.dataset.editor) { current=btn.dataset.editor; wire=false; draw(); }
+  $$('[data-editor]').forEach(btn => btn.onclick = () => {
+    if (current !== btn.dataset.editor) { current = btn.dataset.editor; wire = false; draw(); }
   });
-  $('[data-layer]').onclick=()=>{layers[current]=!layers[current];draw();};
-  $('[data-wire]').onclick=()=>{wire=!wire;draw();};
+  $('[data-layer]').onclick = () => { layers[current] = layers[current] === 'top' ? 'bottom' : 'top'; draw(); };
+  $('[data-wire]').onclick = () => { wire = !wire; draw(); };
   draw();
 }

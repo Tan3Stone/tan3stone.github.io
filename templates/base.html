@@ -30,7 +30,7 @@
   <a href="/" class="brand"><img src="/assets/mark.svg" width="34" height="34" alt="">{{ author }}<small>EDA notes</small></a>
   <nav id="nav" aria-label="站点">
   {% for k, url, label in [('home','/','首页'),('blog','/blog/','文章'),('projects','/projects/','项目'),('about','/about/','关于我')] %}
-    <a href="{{ url }}"{% if k==section %} aria-current="page"{% endif %}><i>0{{ loop.index }}</i>{{ label }}</a>
+    <a href="{{ url }}"{% if k==section %} aria-current="page"{% endif %}><i aria-hidden="true">0{{ loop.index }}</i>{{ label }}</a>
   {% endfor %}
   </nav>
   <div class="actions">

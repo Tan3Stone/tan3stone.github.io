@@ -4,7 +4,7 @@
 <div class="project-list">
 {% for pr in projects %}
 <article id="{{ pr.id }}" class="project">
- <div class="project-art"><span>P/0{{ loop.index }}</span><img src="/assets/{{ pr.cover }}.svg" width="580" height="280" alt=""></div>
+ <div class="project-art"><span aria-hidden="true">P/0{{ loop.index }}</span><img src="/assets/{{ pr.cover }}.svg" width="580" height="280" alt=""></div>
  <div>
   <div class="kicker">{{ pr.category }}</div>
   <h2>{{ pr.title }}</h2>
