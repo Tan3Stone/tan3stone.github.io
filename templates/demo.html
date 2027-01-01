@@ -55,4 +55,14 @@
  </div>
  <figcaption>开始布线后切换到另一块板，再切回来。留意图层和预览走线各自的变化。</figcaption>
 </figure>
+{% elif post.cover=='board' %}
+<figure class="demo" data-demo="board">
+ <canvas id="dprCanvas" class="dpr-canvas" width="520" height="200" role="img" aria-label="Canvas 像素密度对比：左侧按 1 倍像素绘制，右侧乘以像素密度后绘制"></canvas>
+ <div class="demo-tools">
+  <button data-dpr="screen" aria-pressed="true">按当前屏幕</button>
+  <button data-dpr="zoom" aria-pressed="false">模拟 2.5× 对比</button>
+  <span id="dprReadout" class="demo-status mono" aria-live="polite"></span>
+ </div>
+ <figcaption>左侧只按 CSS 宽高设置画布像素，右侧乘以像素密度后再缩放坐标系；控件放在画布下方。</figcaption>
+</figure>
 {% endif %}

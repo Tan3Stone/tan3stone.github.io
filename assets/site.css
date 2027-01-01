@@ -223,6 +223,7 @@ kbd{font:500 11.5px/1 var(--mono);padding:4px 6px;border-radius:5px;border:1px s
  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,
  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px,var(--paper);color:var(--ink)}
 .demo svg{display:block;max-width:490px;width:100%;height:auto;margin:auto}
+.dpr-canvas{display:block;max-width:490px;width:100%;height:auto;aspect-ratio:520/200;margin:auto;border-radius:12px;border:1px solid var(--rule);background:var(--panel)}
 .svg-label{font:600 16px var(--sans);fill:currentColor}
 .drag-handle{cursor:grab;touch-action:none}
 .dragging,.dragging .drag-handle{cursor:grabbing}

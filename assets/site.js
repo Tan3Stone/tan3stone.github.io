@@ -191,3 +191,72 @@ if ($('#boardName')) {
   $('[data-wire]').onclick = () => { wire = !wire; draw(); };
   draw();
 }
+
+// Demo: Canvas backing store without vs with devicePixelRatio scaling.
+if ($('#dprCanvas')) {
+  const canvas = $('#dprCanvas'), ctx = canvas.getContext('2d');
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  let mode = 'screen';
+  function paintScene(c, w, h, label) {
+    const dark = root.dataset.theme === 'dark';
+    c.fillStyle = dark ? '#141d1a' : '#fffdf9';
+    c.fillRect(0, 0, w, h);
+    c.strokeStyle = dark ? 'rgba(111,207,159,.14)' : 'rgba(23,88,63,.12)';
+    c.lineWidth = 1;
+    for (let x = 16.5; x < w; x += 18) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+    for (let y = 16.5; y < h; y += 18) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+    const cx = w * 0.56, cy = h * 0.54;
+    c.fillStyle = dark ? 'rgba(111,207,159,.18)' : 'rgba(23,88,63,.13)';
+    c.strokeStyle = dark ? '#6fcf9f' : '#1f7552';
+    c.lineWidth = 2;
+    c.beginPath(); c.roundRect(cx - 34, cy - 34, 68, 68, 12); c.fill(); c.stroke();
+    c.strokeStyle = dark ? '#6fcf9f' : '#17583f';
+    c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(22, cy + 28); c.lineTo(cx - 56, cy + 28); c.lineTo(cx - 28, cy); c.lineTo(cx, cy); c.stroke();
+    c.fillStyle = dark ? '#ec9a5f' : '#c95f1f';
+    c.beginPath(); c.arc(cx, cy, 8, 0, Math.PI * 2); c.fill();
+    c.fillStyle = dark ? '#edf1ec' : '#15181a';
+    c.font = '600 13px system-ui, -apple-system, sans-serif';
+    c.fillText(label, 14, 24);
+  }
+  function render() {
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width)), h = Math.round(w * 200 / 520);
+    const nativeDpr = window.devicePixelRatio || 1;
+    const sharp = mode === 'zoom' ? Math.max(nativeDpr, 2.5) : nativeDpr;
+    const low = mode === 'zoom' ? 0.55 : 1;
+    canvas.width = Math.round(w * sharp);
+    canvas.height = Math.round(h * sharp);
+    const half = Math.round(w / 2);
+    // Left half: rasterized at 1x (or sub-1x in zoom comparison) then stretched, simulating missing DPR scaling.
+    off.width = Math.max(1, Math.round(half * low));
+    off.height = Math.max(1, Math.round(h * low));
+    octx.setTransform(low, 0, 0, low, 0, 0);
+    paintScene(octx, half, h, mode === 'zoom' ? '未缩放 (模拟低清缓冲)' : '未乘 DPR (1× 像素)');
+    ctx.setTransform(sharp, 0, 0, sharp, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, off.width, off.height, 0, 0, half, h);
+    // Right half: drawn directly at full DPR resolution.
+    ctx.save();
+    ctx.beginPath(); ctx.rect(half, 0, w - half, h); ctx.clip();
+    ctx.translate(half, 0);
+    paintScene(ctx, w - half, h, mode === 'zoom' ? '乘以 2.5× 像素密度' : '乘以 DPR (' + +nativeDpr.toFixed(2) + '×)');
+    ctx.restore();
+    ctx.strokeStyle = root.dataset.theme === 'dark' ? '#ec9a5f' : '#b5541b';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(half + 0.5, 0); ctx.lineTo(half + 0.5, h); ctx.stroke();
+    say($('#dprReadout'), '当前 DPR: ' + +nativeDpr.toFixed(2) + '×');
+  }
+  $$('[data-dpr]').forEach(btn => btn.onclick = () => {
+    mode = btn.dataset.dpr;
+    $$('[data-dpr]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  });
+  new ResizeObserver(render).observe(canvas);
+  new MutationObserver(render).observe(root, {attributes: true, attributeFilter: ['data-theme']});
+  (function watchDpr() {
+    matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)')
+      .addEventListener('change', () => { render(); watchDpr(); }, {once: true});
+  })();
+  render();
+}
